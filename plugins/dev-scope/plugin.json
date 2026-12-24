@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dev-scope",
+  "version": "0.6.0",
+  "description": "核实需求，按约定范围修改和验证代码或提示词，检查遗漏与额外改动。"
+}
