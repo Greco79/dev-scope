@@ -1,18 +1,41 @@
 # dev-scope · 需求对齐、编码实现与范围审查
 
-这个 Codex 插件帮助开发者核实问题、定位修改位置、验证代码行为，并在交付前检查遗漏和多余的改动。
+dev-scope 适用于 Codex CLI 和 Claude Code，帮助开发者核实问题、定位修改位置、验证代码行为，并在交付前检查遗漏和多余的改动。
 
-## 安装到个人 Codex
+## 安装插件
 
-在项目根目录运行以下命令，注册本地插件目录并安装插件。
+选择你使用的工具，在终端运行对应命令。安装后打开新会话。已安装旧版 `dev-scope@local-dev` 的 Codex 用户请先[迁移旧配置](#迁移旧配置)。
+
+### Codex CLI
 
 ```bash
-codex plugin marketplace add "$PWD/plugins" && codex plugin add dev-scope@local-dev
+codex plugin marketplace add Greco79/dev-scope
+codex plugin add dev-scope@greco79-plugins
 ```
 
-已注册本地目录时，升级只需运行 `codex plugin add dev-scope@local-dev`。用 `codex plugin list --marketplace local-dev` 核对版本。打开新的 Codex 会话，输入 `$` 选择技能。也可以让 Codex 根据请求自行选择。
+用 `codex plugin list --marketplace greco79-plugins` 核对版本。在会话中输入 `$` 选择技能，也可以让 Codex 根据请求自行选择。
 
-[本地插件目录](plugins/.agents/plugins/marketplace.json) 在 `plugins/` 下，指向 [dev-scope 插件](plugins/dev-scope/plugin.json)。移动项目后需要更新安装来源。卸载插件可运行 `codex plugin remove dev-scope@local-dev`。
+### Claude Code
+
+```bash
+claude plugin marketplace add Greco79/dev-scope
+claude plugin install dev-scope@greco79-plugins
+```
+
+用 `claude plugin details dev-scope` 检查三个技能。可以在会话中输入 `/dev-scope:requirement-alignment`、`/dev-scope:code-implementation` 或 `/dev-scope:scope-review` 直接调用。
+
+### 迁移旧配置
+
+如果之前按本仓库的说明从 `local-dev` 安装，请先运行 `codex plugin remove dev-scope@local-dev`。确认 `local-dev` 只供本项目使用后，可运行 `codex plugin marketplace remove local-dev` 移除旧来源。然后按上面的 Codex CLI 步骤重新安装。
+
+### 更新与卸载
+
+| 工具 | 从 GitHub 更新 | 卸载插件 |
+| --- | --- | --- |
+| Codex CLI | `codex plugin marketplace upgrade greco79-plugins && codex plugin add dev-scope@greco79-plugins` | `codex plugin remove dev-scope@greco79-plugins` |
+| Claude Code | `claude plugin marketplace update greco79-plugins && claude plugin update dev-scope@greco79-plugins` | `claude plugin uninstall dev-scope@greco79-plugins` |
+
+本地开发时，在仓库根目录将安装命令中的 `Greco79/dev-scope` 换成 `"$PWD"`。更新本地 Codex 插件只需重新运行 `codex plugin add dev-scope@greco79-plugins`。两个工具共用[市场清单](.claude-plugin/marketplace.json)，发布时请同步更新清单和[插件描述文件](plugins/dev-scope/plugin.json)中的插件版本号。
 
 ## 使用
 
