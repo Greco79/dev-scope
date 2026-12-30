@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "dev-scope",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "source": "./plugins/dev-scope",
       "description": "核实需求，按约定范围修改和验证代码或提示词，检查遗漏与额外改动。"
     }
